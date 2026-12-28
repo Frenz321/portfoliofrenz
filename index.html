@@ -1572,7 +1572,7 @@ function ProjectModal({ project, onClose }) {
 
   return React.createElement('div', {
 
-    className: 'fixed inset-0 z-50 flex items-center justify-center p-4',
+    className: 'fixed inset-0 z-50 overflow-y-auto',
 
     onClick: onClose,
 
@@ -1580,11 +1580,13 @@ function ProjectModal({ project, onClose }) {
 
   },
 
+    React.createElement('div', { className: 'min-h-full flex items-center justify-center p-4 py-12' },
+
     React.createElement('div', {
 
       ref, tabIndex: -1,
 
-      className: 'bg-surface border border-border-2 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-8 relative outline-none',
+      className: 'bg-surface border border-border-2 rounded-2xl max-w-2xl w-full p-8 relative outline-none',
 
       onClick: e => e.stopPropagation()
 
@@ -1639,6 +1641,8 @@ function ProjectModal({ project, onClose }) {
       ),
 
       React.createElement('button', { onClick: onClose, className: 'mt-4 w-full py-3 rounded-lg border border-border-2 font-mono text-sm text-muted hover:text-accent hover:border-accent/40 transition-all' }, '\u2190 Back to portfolio')
+
+    )
 
     )
 
