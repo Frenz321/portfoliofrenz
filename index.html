@@ -348,13 +348,27 @@ html.light .hero-gradient { background: radial-gradient(ellipse at center, rgba(
 
 
 @media (prefers-reduced-motion: reduce) {
-
   .marquee-track, .code-scroll { animation: none; }
-
   .cursor-blink { animation: none; }
-
   .anim-fade-up, .anim-fade-in, .anim-scale-in, .anim-slide-left, .anim-slide-right, .anim-count-up { animation: none; opacity: 1; transform: none; }
+}
 
+/* Mobile responsive */
+@media (max-width: 768px) {
+  h1 { font-size: clamp(2rem, 10vw, 3.5rem) !important; }
+  .grid.md\:grid-cols-\[1fr_320px\] { grid-template-columns: 1fr !important; }
+  .grid.md\:grid-cols-\[380px_1fr\] { grid-template-columns: 1fr !important; }
+  .grid.md\:grid-cols-\[1fr_400px\] { grid-template-columns: 1fr !important; }
+  .grid.md\:grid-cols-\[1fr_auto_auto_auto\] { grid-template-columns: 1fr 1fr !important; gap: 1.5rem !important; }
+  nav .hidden.md\:flex { display: none !important; }
+  section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+  .faq-answer.is-open { max-height: 500px; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 2rem !important; }
+  .text-\[clamp\(2rem\,5vw\,3\.5rem\)\] { font-size: 1.5rem !important; }
+  .text-\[clamp\(1\.5rem\,4vw\,2\.8rem\)\] { font-size: 1.3rem !important; }
 }
 
 </style>
@@ -625,7 +639,7 @@ function Nav() {
 
       React.createElement('div', { className: 'flex items-center gap-3' },
 
-        React.createElement('span', { className: 'hidden sm:flex items-center gap-2 font-mono text-xs', style: { color: 'var(--muted)' } },
+        React.createElement('span', { className: 'hidden md:flex items-center gap-2 font-mono text-xs', style: { color: 'var(--muted)' } },
 
           React.createElement('span', { className: 'w-2 h-2 rounded-full status-dot', style: { background: 'var(--accent)' } }),
 
@@ -1344,7 +1358,7 @@ function Hero() {
 
     React.createElement('div', { className: 'max-w-[1200px] mx-auto px-5 lg:px-14 w-full relative z-10 flex items-end min-h-[100vh]' },
 
-      React.createElement('div', { className: 'w-[54%] max-w-[900px] pb-16 pt-20' },
+      React.createElement('div', { className: 'w-full lg:w-[54%] max-w-[900px] pb-16 pt-20' },
 
         React.createElement('div', { className: 'text-[13px] tracking-wide text-text mb-6 anim-fade-up d1' },
 
@@ -1370,15 +1384,15 @@ function Hero() {
 
         ),
 
-        React.createElement('div', { className: 'flex items-end justify-between gap-10 mt-9 max-w-[780px] anim-fade-up d4' },
+        React.createElement('div', { className: 'flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-10 mt-9 max-w-[780px] anim-fade-up d4' },
 
-          React.createElement('p', { className: 'text-muted text-base max-w-[400px] leading-relaxed m-0' },
+          React.createElement('p', { className: 'text-muted text-sm md:text-base max-w-[400px] leading-relaxed m-0' },
 
             'Graduating BSIT student at the Professional Academy of the Philippines. Passionate about building clean, user-friendly web applications. Always eager to learn and grow as a developer.'
 
           ),
 
-          React.createElement('div', { className: 'flex gap-3 flex-shrink-0' },
+          React.createElement('div', { className: 'flex flex-col sm:flex-row gap-3 flex-shrink-0' },
 
             React.createElement('a', { href: '#work', className: 'inline-flex items-center gap-3 bg-accent text-bg font-mono font-semibold text-sm px-5 py-3.5 rounded-xl hover:brightness-110 transition-all' },
 
@@ -1400,7 +1414,7 @@ function Hero() {
 
         ),
 
-        React.createElement('dl', { className: 'flex gap-0 mt-12 pt-5 max-w-[780px] border-t border-white/[0.14] anim-fade-up d6' },
+        React.createElement('dl', { className: 'flex flex-wrap gap-y-4 gap-0 mt-12 pt-5 max-w-[780px] border-t border-white/[0.14] anim-fade-up d6' },
 
           [['BSIT', 'Graduate'], ['Full-Stack', 'Developer'], ['2027', 'Graduating']].map(function(item) {
 
