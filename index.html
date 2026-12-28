@@ -407,6 +407,24 @@ const PROJECTS = [
 
   },
 
+  {
+
+    id: 2, num: "02", title: "MediZen", client: "Pharmacy App", year: "2027", category: "Full-Stack App",
+
+    tags: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Livewire"],
+
+    desc: "An online pharmacy platform where customers can browse medicines, add to cart, and reserve for pickup — no account required. Includes admin dashboard for inventory and order management.",
+
+    metricBefore: "Manual", metricAfter: "Automated", metricLabel: "Order & inventory management",
+
+    challenge: "Local pharmacies relied on manual inventory tracking and in-person ordering, causing long wait times and stock miscounts for customers.",
+
+    solution: "Built a full-stack Laravel 12 application with a public storefront (category browsing, medicine catalog, cart, checkout), order tracking by reference code, and a full admin panel with medicine CRUD, stock history, order management, and activity logging.",
+
+    outcome: "Streamlined the ordering process — customers can browse, reserve medicines, and track order status online. Admin dashboard provides real-time inventory management with restock tracking and automated email notifications.",
+
+  },
+
 ];
 
 
@@ -1690,7 +1708,7 @@ function Work() {
 
         React.createElement('h2', { className: 'text-[clamp(2rem,5vw,3.5rem)] font-black leading-[1.1] mb-3 tracking-tight' },
 
-          'Real-world project, ',
+          'Real-world projects, ',
 
           React.createElement('span', { className: 'shimmer-text' }, 'measured.')
 
@@ -1700,7 +1718,7 @@ function Work() {
 
       React.createElement(AnimateIn, { delay: '0.2s' },
 
-        React.createElement('p', { className: 'text-muted max-w-lg mb-4' }, 'Built from the ground up during my thesis. Click to see the full case study.')
+        React.createElement('p', { className: 'text-muted max-w-lg mb-4' }, 'Built from the ground up. Click any project to see the full case study.')
 
       ),
 
