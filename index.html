@@ -102,17 +102,17 @@ html.light {
 
 html { scroll-behavior: smooth; }
 
-body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; transition: background 0.4s ease, color 0.4s ease; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
 
 ::selection { background: var(--selection); color: var(--text); }
 
 
 
-/* Theme transition for all themed elements */
+/* Theme transition — apply to everything at once */
 
-section, div, footer, nav, header, a, button, span, p, h1, h2, h3, h4 {
+*, *::before, *::after {
 
-  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, fill 0.3s ease, stroke 0.3s ease;
 
 }
 
