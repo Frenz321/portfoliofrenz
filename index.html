@@ -1570,13 +1570,13 @@ function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
-  return React.createElement('div', {
+  return ReactDOM.createPortal(React.createElement('div', {
 
-    className: 'fixed inset-0 z-50 overflow-y-auto',
+    className: 'fixed inset-0 z-[9998] overflow-y-auto',
 
     onClick: onClose,
 
-    style: { background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(12px)' }
+    style: { background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(14px)' }
 
   },
 
@@ -1646,7 +1646,7 @@ function ProjectModal({ project, onClose }) {
 
     )
 
-  );
+  ), document.body);
 
 }
 
