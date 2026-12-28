@@ -176,10 +176,27 @@ html.light .status-dot { background: var(--accent); }
 
 .theme-toggle:hover { border-color: var(--accent); background: var(--accent-dim); }
 
+/* Page load animation */
+@keyframes pageReveal { from { opacity: 0; } to { opacity: 1; } }
+body { animation: pageReveal 0.6s ease-out; }
+
+/* Noise grain overlay */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Focus ring */
+*:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
 .marquee-track { animation: marquee 25s linear infinite; }
-
 .marquee-track:hover { animation-play-state: paused; }
 
 @keyframes codeScroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
@@ -217,6 +234,10 @@ html.light .status-dot { background: var(--accent); }
 @keyframes typeIn { from { width: 0; } to { width: 100%; } }
 
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes borderGlow { 0%,100% { border-color: var(--border); } 50% { border-color: rgba(204,255,0,0.3); } }
+@keyframes pulseRing { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.5); opacity: 0; } }
+@keyframes slideInStagger { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
 .anim-fade-up { animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) both; }
 
@@ -294,13 +315,35 @@ section { position: relative; }
 
 .shimmer-text { background: linear-gradient(90deg, #CCFF00 0%, #e8ff80 50%, #CCFF00 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: shimmer 3s linear infinite; }
 
+/* Hero gradient orb */
+.hero-gradient { position: absolute; top: -30%; right: -10%; width: 60%; height: 160%; background: radial-gradient(ellipse at center, rgba(204,255,0,0.04) 0%, transparent 70%); animation: float 8s ease-in-out infinite; pointer-events: none; }
+html.light .hero-gradient { background: radial-gradient(ellipse at center, rgba(74,122,0,0.04) 0%, transparent 70%); }
+
+/* Section accent line */
+.section-line::after { content: ''; display: block; width: 60px; height: 2px; background: var(--accent); margin-top: 16px; border-radius: 1px; animation: ruleDraw 0.9s cubic-bezier(0.2,0.8,0.2,1) both; transform-origin: left; }
+
+/* Skill button spotlight */
+.skill-btn { position: relative; overflow: hidden; }
+.skill-btn::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(204,255,0,0.12) 0%, transparent 60%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.skill-btn:hover::before { opacity: 1; }
+
+/* Chip button spotlight */
+.chip-btn { position: relative; overflow: hidden; }
+.chip-btn::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(204,255,0,0.15) 0%, transparent 60%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.chip-btn:hover::before { opacity: 1; }
+
+/* Gradient animated border on project cards */
+.project-card { position: relative; }
+.project-card::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; background: conic-gradient(from 0deg, transparent 60%, var(--accent) 80%, transparent 100%); opacity: 0; transition: opacity 0.6s; z-index: 0; }
+.project-card:hover::before { opacity: 0.4; }
+.project-card > * { position: relative; z-index: 1; }
+
 
 
 /* Card tilt on hover */
 
 .card-hover { transition: all 0.4s cubic-bezier(0.16,1,0.3,1); }
-
-.card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(204,255,0,0.08); border-color: rgba(204,255,0,0.3) !important; }
+.card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(204,255,0,0.1), 0 0 0 1px rgba(204,255,0,0.15); border-color: rgba(204,255,0,0.3) !important; }
 
 
 
@@ -1146,6 +1189,9 @@ function Hero() {
 
   return React.createElement('section', { ref: sectionRef, className: 'min-h-[100vh] pt-14 relative overflow-hidden' },
 
+    // Animated gradient orb
+    React.createElement('div', { className: 'hero-gradient' }),
+
     // Canvas glyphfield - right side, NO photo underneath
 
     React.createElement('div', {
@@ -1618,7 +1664,7 @@ function Work() {
 
         React.createElement('h2', { className: 'text-[clamp(2rem,5vw,3.5rem)] font-black leading-[1.1] mb-3 tracking-tight' },
 
-          'Five projects, each one ',
+          'Real-world project, ',
 
           React.createElement('span', { className: 'shimmer-text' }, 'measured.')
 
@@ -1628,7 +1674,7 @@ function Work() {
 
       React.createElement(AnimateIn, { delay: '0.2s' },
 
-        React.createElement('p', { className: 'text-muted max-w-lg mb-4' }, 'Every case starts with a number that was wrong and ends with the one that shipped. Click any for the full write-up.')
+        React.createElement('p', { className: 'text-muted max-w-lg mb-4' }, 'Built from the ground up during my thesis. Click to see the full case study.')
 
       ),
 
@@ -1648,7 +1694,7 @@ function Work() {
 
           React.createElement('div', {
 
-            className: 'group bg-surface border border-border rounded-2xl overflow-hidden card-hover cursor-pointer',
+            className: 'group bg-surface border border-border rounded-2xl overflow-hidden card-hover project-card cursor-pointer',
 
             onClick: () => setModal(p),
 
@@ -1870,7 +1916,7 @@ function SkillsGrid() {
 
       React.createElement(AnimateIn, { delay: '0.2s' },
 
-        React.createElement('p', { className: 'text-muted max-w-lg mb-12' }, "The fundamentals I'd pick again tomorrow. Click a key to see how long it's been in the rotation.")
+        React.createElement('p', { className: 'text-muted max-w-lg mb-12' }, "The fundamentals I'm building on. Click any skill to see my experience level.")
 
       ),
 
@@ -2305,6 +2351,33 @@ function App() {
 
 
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+
+// Mouse spotlight on skill-btn and chip-btn
+document.addEventListener('mousemove', function(e) {
+  var btns = document.querySelectorAll('.skill-btn, .chip-btn');
+  btns.forEach(function(btn) {
+    var r = btn.getBoundingClientRect();
+    btn.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    btn.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+
+// Smooth reveal on scroll with stagger
+var observerReveal = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      observerReveal.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+setTimeout(function() {
+  document.querySelectorAll('section').forEach(function(sec) {
+    observerReveal.observe(sec);
+  });
+}, 100);
 
 </script>
 
