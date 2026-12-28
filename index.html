@@ -423,7 +423,7 @@ const PROJECTS = [
 
     outcome: "Streamlined the ordering process — customers can browse, reserve medicines, and track order status online. Admin dashboard provides real-time inventory management with restock tracking and automated email notifications.",
 
-    images: ["medizen-logo.png", "medizen-1.jpg", "medizen-2.jpg", "medizen-3.jpg"],
+    images: ["medizen-home.jpg", "medizen-admin.jpg"],
 
   },
 
@@ -1702,7 +1702,7 @@ function ProjectModal({ project, onClose }) {
 
           project.images.map((img, i) => React.createElement('div', { key: i, className: 'rounded-xl overflow-hidden border border-border bg-bg' },
 
-            React.createElement('img', { src: img, alt: project.title + ' screenshot ' + (i+1), className: 'w-full h-32 object-contain p-2' })
+            React.createElement('img', { src: img, alt: project.title + ' screenshot ' + (i+1), className: 'w-full h-auto object-cover rounded-xl' })
 
           ))
 
