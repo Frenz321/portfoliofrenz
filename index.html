@@ -2114,7 +2114,7 @@ function FAQ() {
 
 function Contact() {
 
-  const [form, setForm] = useState({ kind: null, budget: null, name: '' });
+  const [form, setForm] = useState({ kind: null, budget: null, name: '', kindOther: '' });
 
   const kinds = ['Frontend build', 'Landing page', 'Web app', 'Internship', 'Something else'];
 
@@ -2162,13 +2162,25 @@ function Contact() {
 
               kinds.map(k => React.createElement('button', {
 
-                key: k, onClick: () => setForm(s => ({ ...s, kind: k })),
+                key: k, onClick: () => setForm(s => ({ ...s, kind: k, kindOther: k === 'Something else' ? s.kindOther : '' })),
 
                 className: `font-mono text-xs px-4 py-2.5 rounded-lg border chip-btn ${form.kind === k ? 'bg-accent text-bg border-accent font-semibold' : 'bg-surface border-border-2 text-muted hover:border-accent/40 hover:text-text'}`
 
               }, k))
 
-            )
+            ),
+
+            form.kind === 'Something else' && React.createElement('input', {
+
+              type: 'text', placeholder: 'Describe what you need...',
+
+              value: form.kindOther, onChange: e => setForm(s => ({ ...s, kindOther: e.target.value })),
+
+              className: 'mt-3 bg-surface border border-accent/30 rounded-lg px-4 py-3 text-sm text-text placeholder:text-muted/40 focus:border-accent focus:outline-none transition-colors w-full max-w-md font-mono',
+
+              autoFocus: true
+
+            })
 
           ),
 
@@ -2224,7 +2236,7 @@ function Contact() {
 
             ' brief = {\n',
 
-            '  kind: ', React.createElement('span', { className: form.kind ? 'text-accent' : 'text-muted/40' }, form.kind ? '"' + form.kind + '"' : 'null // not picked yet'), ',\n',
+            '  kind: ', React.createElement('span', { className: form.kind ? 'text-accent' : 'text-muted/40' }, form.kind ? '"' + (form.kind === 'Something else' && form.kindOther ? form.kindOther : form.kind) + '"' : 'null // not picked yet'), ',\n',
 
             '  budget: ', React.createElement('span', { className: form.budget ? 'text-accent' : 'text-muted/40' }, form.budget ? '"' + form.budget + '"' : 'null // not picked yet'), ',\n',
 
