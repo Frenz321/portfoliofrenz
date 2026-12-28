@@ -425,6 +425,26 @@ const PROJECTS = [
 
   },
 
+  {
+
+    id: 3, num: "03", title: "Faraday Coffee", client: "Brand Design", year: "2027", category: "Graphic Design",
+
+    tags: ["Adobe Photoshop", "Branding", "Print Design"],
+
+    desc: "Product flyer and brand collateral for Faraday Coffee, a local coffee shop in Naga City, Cebu. Designed print-ready marketing materials with cohesive branding.",
+
+    metricBefore: "No branding", metricAfter: "Full identity", metricLabel: "Brand presence",
+
+    challenge: "Faraday Coffee needed professional marketing materials to establish their brand identity and attract customers to their shop on Bonifacio St., Naga City.",
+
+    solution: "Designed a product flyer featuring the brand's warm color palette (brown and gold tones), coffee photography, store information, open hours, and social media details. Created in Adobe Photoshop at print-ready CMYK resolution (4200x2550px).",
+
+    outcome: "Delivered print-ready marketing collateral that established a cohesive brand identity for Faraday Coffee, used for in-store displays and local distribution.",
+
+    image: "productflyer.jpg",
+
+  },
+
 ];
 
 
@@ -1663,6 +1683,12 @@ function ProjectModal({ project, onClose }) {
       React.createElement('div', { className: 'flex flex-wrap gap-2 mb-6' },
 
         project.tags.map(t => React.createElement('span', { key: t, className: 'font-mono text-xs border border-border-2 px-3 py-1.5 rounded-md text-muted' }, t))
+
+      ),
+
+      project.image && React.createElement('div', { className: 'mb-6 rounded-xl overflow-hidden border border-border' },
+
+        React.createElement('img', { src: project.image, alt: project.title, className: 'w-full h-auto' })
 
       ),
 
