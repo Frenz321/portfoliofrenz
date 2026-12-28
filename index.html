@@ -1610,9 +1610,41 @@ function ClientMarquee() {
 
 
 
+function ImageLightbox({ src, alt, onClose }) {
+
+  useEffect(() => {
+
+    const h = e => { if (e.key === 'Escape') onClose(); };
+
+    document.addEventListener('keydown', h);
+
+    return () => document.removeEventListener('keydown', h);
+
+  }, [onClose]);
+
+  return ReactDOM.createPortal(React.createElement('div', {
+
+    className: 'fixed inset-0 z-[9999] flex items-center justify-center cursor-zoom-out',
+
+    onClick: onClose,
+
+    style: { background: 'rgba(0,0,0,0.92)', backdropFilter: 'blur(20px)' }
+
+  },
+
+    React.createElement('img', { src, alt, className: 'max-w-[90vw] max-h-[90vh] object-contain rounded-lg shadow-2xl', onClick: e => e.stopPropagation() }),
+
+    React.createElement('button', { onClick: onClose, className: 'absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xl font-bold transition-all', 'aria-label': 'Close' }, '\u00D7')
+
+  ), document.body);
+
+}
+
 function ProjectModal({ project, onClose }) {
 
   const ref = useRef(null);
+
+  const [lightboxImg, setLightboxImg] = useState(null);
 
   useEffect(() => {
 
@@ -1630,7 +1662,9 @@ function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
-  return ReactDOM.createPortal(React.createElement('div', {
+  return React.createElement(React.Fragment, null,
+
+  ReactDOM.createPortal(React.createElement('div', {
 
     className: 'fixed inset-0 z-[9998] overflow-y-auto',
 
@@ -1688,7 +1722,7 @@ function ProjectModal({ project, onClose }) {
 
       ),
 
-      project.image && React.createElement('div', { className: 'mb-6 rounded-xl overflow-hidden border border-border' },
+      project.image && React.createElement('div', { className: 'mb-6 rounded-xl overflow-hidden border border-border cursor-zoom-in hover:opacity-90 transition-opacity', onClick: () => setLightboxImg(project.image) },
 
         React.createElement('img', { src: project.image, alt: project.title, className: 'w-full h-auto' })
 
@@ -1700,7 +1734,7 @@ function ProjectModal({ project, onClose }) {
 
         React.createElement('div', { className: 'grid grid-cols-2 gap-3' },
 
-          project.images.map((img, i) => React.createElement('div', { key: i, className: 'rounded-xl overflow-hidden border border-border bg-bg' },
+          project.images.map((img, i) => React.createElement('div', { key: i, className: 'rounded-xl overflow-hidden border border-border bg-bg cursor-zoom-in hover:opacity-90 transition-opacity', onClick: () => setLightboxImg(img) },
 
             React.createElement('img', { src: img, alt: project.title + ' screenshot ' + (i+1), className: 'w-full h-auto object-cover rounded-xl' })
 
@@ -1728,7 +1762,11 @@ function ProjectModal({ project, onClose }) {
 
     )
 
-  ), document.body);
+  ), document.body),
+
+  lightboxImg && React.createElement(ImageLightbox, { src: lightboxImg, alt: project.title, onClose: () => setLightboxImg(null) })
+
+  );
 
 }
 
