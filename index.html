@@ -2174,7 +2174,8 @@ function Contact() {
 
               type: 'text', placeholder: 'Describe what you need...',
 
-              value: form.kindOther, onChange: e => setForm(s => ({ ...s, kindOther: e.target.value })),
+              value: form.kindOther, onChange: e => { if (e.target.value.length <= 50) setForm(s => ({ ...s, kindOther: e.target.value })); },
+              maxLength: 50,
 
               className: 'mt-3 bg-surface border border-accent/30 rounded-lg px-4 py-3 text-sm text-text placeholder:text-muted/40 focus:border-accent focus:outline-none transition-colors w-full max-w-md font-mono',
 
@@ -2210,7 +2211,8 @@ function Contact() {
 
               id: 'ct-name', type: 'text', placeholder: 'Ada at Northwind',
 
-              value: form.name, onChange: e => setForm(s => ({ ...s, name: e.target.value })),
+              value: form.name, onChange: e => { if (e.target.value.length <= 40) setForm(s => ({ ...s, name: e.target.value })); },
+              maxLength: 40,
 
               className: 'bg-surface border border-border-2 rounded-lg px-4 py-3.5 text-sm text-text placeholder:text-muted/40 focus:border-accent focus:outline-none transition-colors w-full max-w-md font-mono'
 
