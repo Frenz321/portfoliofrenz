@@ -403,17 +403,17 @@ const SKILLS = [
 
     { name: "HTML", years: "Basic" }, { name: "CSS", years: "Basic" },
 
-    { name: "JavaScript", years: "Basic" }, { name: "Java", years: "Basic" },
+    { name: "JavaScript", years: "Basic" }, { name: "PHP", years: "Basic" },
 
-    { name: "C++", years: "Basic" }, { name: "TypeScript", years: "Learning" },
+    { name: "Java", years: "Basic" }, { name: "C++", years: "Basic" }, { name: "TypeScript", years: "Learning" },
 
   ]},
 
   { group: "Frameworks & Libraries", items: [
 
-    { name: "React", years: "Basic" }, { name: "Express / Node.js", years: "Basic" },
+    { name: "React", years: "Basic" }, { name: "Laravel", years: "Basic" }, { name: "Livewire", years: "Basic" },
 
-    { name: "Tailwind CSS", years: "Basic" }, { name: "Bootstrap", years: "Basic" },
+    { name: "Express / Node.js", years: "Basic" }, { name: "Tailwind CSS", years: "Basic" }, { name: "Bootstrap", years: "Basic" },
 
   ]},
 
@@ -423,11 +423,17 @@ const SKILLS = [
 
   ]},
 
+  { group: "Design", items: [
+
+    { name: "Adobe Photoshop", years: "Basic" }, { name: "Figma", years: "Basic" },
+
+  ]},
+
   { group: "Tools", items: [
 
     { name: "VS Code", years: "Daily" }, { name: "Git", years: "Basic" },
 
-    { name: "Figma", years: "Basic" }, { name: "Chrome DevTools", years: "Basic" },
+    { name: "Chrome DevTools", years: "Basic" },
 
   ]},
 
@@ -1382,7 +1388,7 @@ function Hero() {
 
             ),
 
-            React.createElement('a', { href: '#contact', className: 'inline-flex items-center gap-3 border border-white/[0.22] text-text font-mono font-medium text-sm px-5 py-3.5 rounded-xl hover:border-text hover:bg-surface transition-all', style: { backdropFilter: 'blur(8px)', background: 'rgba(10,10,10,0.55)' } },
+            React.createElement('a', { href: 'resume.pdf', download: 'Frenz_Steven_Tapia_Resume.pdf', className: 'inline-flex items-center gap-3 border border-white/[0.22] text-text font-mono font-medium text-sm px-5 py-3.5 rounded-xl hover:border-text hover:bg-surface transition-all', style: { backdropFilter: 'blur(8px)', background: 'rgba(10,10,10,0.55)' } },
 
               'Download CV',
 
@@ -1828,7 +1834,7 @@ function About() {
 
             React.createElement('div', { className: 'grid grid-cols-2 md:grid-cols-4 gap-4' },
 
-              [['Studying', 'BSIT, graduating 2027'], ['Building', 'Portfolio & capstone'], ['Learning', 'React & Next.js'], ['Based in', 'Philippines']].map(([label, val]) =>
+              [['Studying', 'BSIT, graduating 2027'], ['Building', 'Portfolio & capstone'], ['Learning', 'React & Next.js'], ['Based in', 'Naga, Cebu']].map(([label, val]) =>
 
                 React.createElement('div', { key: label, className: 'border-t border-border pt-3' },
 
@@ -1856,7 +1862,7 @@ function About() {
 
             React.createElement('p', { className: 'font-mono text-xs text-muted' }, 'Born September 23, 2005'),
 
-            React.createElement('p', { className: 'font-mono text-xs text-muted' }, 'PAP \u00B7 Philippines'),
+            React.createElement('p', { className: 'font-mono text-xs text-muted' }, 'PAP \u00B7 City of Naga, Cebu'),
 
           ),
 
